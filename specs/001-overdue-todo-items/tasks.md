@@ -17,7 +17,7 @@ description: "Task list for implementing overdue todo indicators"
 
 **Purpose**: Confirm the existing frontend test and source layout needed by the feature.
 
-- [ ] T001 Confirm the frontend Jest, Testing Library, coverage, and workspace test commands in `package.json`, `packages/frontend/package.json`, and `packages/frontend/src/setupTests.js`
+- [X] T001 Confirm the frontend Jest, Testing Library, coverage, and workspace test commands in `package.json`, `packages/frontend/package.json`, and `packages/frontend/src/setupTests.js`
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
@@ -35,14 +35,14 @@ description: "Task list for implementing overdue todo indicators"
 
 > Write these tests first and confirm they fail before implementing the overdue behavior.
 
-- [ ] T002 [P] [US1] Add deterministic boundary tests for incomplete, completed, undated, today, yesterday, and future todos in `packages/frontend/src/utils/__tests__/isTodoOverdue.test.js`
-- [ ] T003 [P] [US1] Extend card rendering tests to assert overdue marker presence and absence for all required display cases in `packages/frontend/src/components/__tests__/TodoCard.test.js`
+- [X] T002 [P] [US1] Add deterministic boundary tests for incomplete, completed, undated, today, yesterday, and future todos in `packages/frontend/src/utils/__tests__/isTodoOverdue.test.js`
+- [X] T003 [P] [US1] Extend card rendering tests to assert overdue marker presence and absence for all required display cases in `packages/frontend/src/components/__tests__/TodoCard.test.js`
 
 ### Implementation for User Story 1
 
-- [ ] T004 [US1] Implement the pure date-only overdue predicate with local-calendar-date behavior in `packages/frontend/src/utils/isTodoOverdue.js`
-- [ ] T005 [US1] Integrate the reusable overdue predicate into `TodoCard` and render an accessible `Overdue` indicator without changing card actions in `packages/frontend/src/components/TodoCard.js`
-- [ ] T006 [US1] Add overdue card and indicator styling that composes with completed styling, supports existing themes, and does not rely on color alone in `packages/frontend/src/App.css`
+- [X] T004 [US1] Implement the pure date-only overdue predicate with local-calendar-date behavior in `packages/frontend/src/utils/isTodoOverdue.js`
+- [X] T005 [US1] Integrate the reusable overdue predicate into `TodoCard` and render an accessible `Overdue` indicator without changing card actions in `packages/frontend/src/components/TodoCard.js`
+- [X] T006 [US1] Add overdue card and indicator styling that composes with completed styling, supports existing themes, and does not rely on color alone in `packages/frontend/src/App.css`
 
 **Checkpoint**: US1 passes its focused utility and component tests and satisfies all five display boundary scenarios independently.
 
@@ -54,11 +54,11 @@ description: "Task list for implementing overdue todo indicators"
 
 ### Tests for User Story 2
 
-- [ ] T007 [P] [US2] Extend MSW-backed application tests to assert overdue marker removal after completion and due-date edits and appearance after editing to a past date in `packages/frontend/src/__tests__/App.test.js`
+- [X] T007 [P] [US2] Extend MSW-backed application tests to assert overdue marker removal after completion and due-date edits and appearance after editing to a past date in `packages/frontend/src/__tests__/App.test.js`
 
 ### Implementation for User Story 2
 
-- [ ] T008 [US2] Preserve or correct the existing updated-todo state flow from `App` through `TodoList` to `TodoCard`, changing only the necessary production code in `packages/frontend/src/App.js`, `packages/frontend/src/components/TodoList.js`, or `packages/frontend/src/components/TodoCard.js` so prop updates recompute overdue state immediately
+- [X] T008 [US2] Preserve or correct the existing updated-todo state flow from `App` through `TodoList` to `TodoCard`, changing only the necessary production code in `packages/frontend/src/App.js`, `packages/frontend/src/components/TodoList.js`, or `packages/frontend/src/components/TodoCard.js` so prop updates recompute overdue state immediately
 
 **Checkpoint**: US1 and US2 both pass their focused tests without API, persistence, ordering, or filtering changes.
 
@@ -66,8 +66,8 @@ description: "Task list for implementing overdue todo indicators"
 
 **Purpose**: Validate the complete feature against the specification and repository quality gates.
 
-- [ ] T009 [P] Run the focused overdue utility, card, and application tests and verify coverage remains at least 80% with `npm test --workspace=frontend -- --runTestsByPath src/utils/__tests__/isTodoOverdue.test.js src/components/__tests__/TodoCard.test.js src/__tests__/App.test.js`
-- [ ] T010 Run the full repository test suite and the manual acceptance scenarios in `specs/001-overdue-todo-items/quickstart.md` with `npm test` and `npm start`
+- [X] T009 [P] Run the focused overdue utility, card, and application tests and verify coverage remains at least 80% with `npm test --workspace=frontend -- --runTestsByPath src/utils/__tests__/isTodoOverdue.test.js src/components/__tests__/TodoCard.test.js src/__tests__/App.test.js`
+- [X] T010 Run the full repository test suite and the manual acceptance scenarios in `specs/001-overdue-todo-items/quickstart.md` with `npm test` and `npm start`
 
 ## Dependencies & Execution Order
 
@@ -120,3 +120,7 @@ description: "Task list for implementing overdue todo indicators"
 - Every task includes a checkbox, sequential ID, required story label where applicable, and concrete file path(s).
 - `[P]` marks tasks that can work in parallel without editing the same file or depending on incomplete work.
 - No backend task is included because the derived overdue state is explicitly client-side and non-persisted.
+
+## Phase 6: Convergence
+
+- [X] T011 Run and record the manual acceptance scenarios for persistence, unchanged ordering, light and dark themes, mobile layout, and non-color overdue identification in `specs/001-overdue-todo-items/quickstart.md` (T010 / quickstart.md, partial)

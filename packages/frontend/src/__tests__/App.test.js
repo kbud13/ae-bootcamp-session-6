@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent, within } from '@testing-library/react';
 import { rest } from 'msw';
 import { setupServer } from 'msw/node';
 import App from '../App';
@@ -185,6 +185,45 @@ describe('App Component', () => {
 
     await waitFor(() => {
       expect(checkbox).toBeChecked();
+    });
+  });
+
+  test('updates the overdue marker when completion and due date change', async () => {
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText('Learn React')).toBeInTheDocument();
+      expect(screen.getByText('Overdue')).toBeInTheDocument();
+    });
+
+    const todoCard = screen.getByText('Learn React').closest('.todo-card');
+    fireEvent.click(within(todoCard).getByRole('button', { name: /Edit/ }));
+    fireEvent.change(within(todoCard).getByLabelText('Edit due date'), {
+      target: { value: '2099-01-01' }
+    });
+    fireEvent.click(within(todoCard).getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => {
+      expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
+      expect(screen.getByText('Learn React')).toBeInTheDocument();
+    });
+
+    const updatedTodoCard = screen.getByText('Learn React').closest('.todo-card');
+    fireEvent.click(within(updatedTodoCard).getByRole('button', { name: /Edit/ }));
+    fireEvent.change(within(updatedTodoCard).getByLabelText('Edit due date'), {
+      target: { value: '2020-01-01' }
+    });
+    fireEvent.click(within(updatedTodoCard).getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => {
+      expect(screen.getByText('Overdue')).toBeInTheDocument();
+      expect(screen.getByText('Learn React')).toBeInTheDocument();
+    });
+
+    fireEvent.click(within(screen.getByText('Learn React').closest('.todo-card')).getByRole('checkbox'));
+
+    await waitFor(() => {
+      expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
     });
   });
 

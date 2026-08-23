@@ -93,6 +93,44 @@ describe('TodoCard Component', () => {
     expect(card).toHaveClass('completed');
   });
 
+  it('should mark an incomplete todo with a past due date as overdue', () => {
+    const { container } = render(<TodoCard todo={mockTodo} {...mockHandlers} isLoading={false} />);
+
+    expect(container.querySelector('.todo-card')).toHaveClass('overdue');
+    expect(screen.getByText('Overdue')).toBeInTheDocument();
+  });
+
+  it('should not mark a completed todo with a past due date as overdue', () => {
+    const completedTodo = { ...mockTodo, completed: 1 };
+    const { container } = render(<TodoCard todo={completedTodo} {...mockHandlers} isLoading={false} />);
+
+    expect(container.querySelector('.todo-card')).not.toHaveClass('overdue');
+    expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
+  });
+
+  it('should not mark a todo due today, in the future, or without a due date as overdue', () => {
+    const currentDate = new Date();
+    const toDateString = (date) => {
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${date.getFullYear()}-${month}-${day}`;
+    };
+    const todayTodo = { ...mockTodo, dueDate: toDateString(currentDate) };
+    const futureDate = new Date(currentDate);
+    futureDate.setDate(futureDate.getDate() + 1);
+    const futureTodo = { ...mockTodo, dueDate: toDateString(futureDate) };
+    const noDateTodo = { ...mockTodo, dueDate: null };
+
+    const { rerender } = render(<TodoCard todo={todayTodo} {...mockHandlers} isLoading={false} />);
+    expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
+
+    rerender(<TodoCard todo={futureTodo} {...mockHandlers} isLoading={false} />);
+    expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
+
+    rerender(<TodoCard todo={noDateTodo} {...mockHandlers} isLoading={false} />);
+    expect(screen.queryByText('Overdue')).not.toBeInTheDocument();
+  });
+
   it('should not render due date when dueDate is null', () => {
     const todoNoDate = { ...mockTodo, dueDate: null };
     render(<TodoCard todo={todoNoDate} {...mockHandlers} isLoading={false} />);
