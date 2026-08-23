@@ -8,6 +8,14 @@
 
 **Input**: User description: "Support for Overdue Todo Items - Users need a clear, visual way to identify which todos have not been completed by their due date, so they can prioritize work and quickly spot overdue items without manually checking dates against today's date. Must include automated tests covering the overdue determination logic and its display, following existing Jest patterns."
 
+## Clarifications
+
+### Session 2026-08-23
+
+- Q: When should an incomplete todo become overdue relative to its due date? → A: Starting the day after its due date, using a date-only comparison in the user's local timezone.
+- Q: How should overdue todos be visually identified? → A: Use distinct styling plus a text label or equivalent accessible indicator; do not rely on color alone.
+- Q: Should overdue todos change the existing list ordering or filtering? → A: No; keep the existing ordering and display all todos.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Spot Overdue Todos at a Glance (Priority: P1)
